@@ -6,6 +6,11 @@ on:
   workflow_dispatch:
   push:
 
+# Never let two runs on the same branch publish at the same time
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   shellcheck:
     name: Shellcheck
