@@ -54,14 +54,12 @@ jobs:
           repository: plugwise/home-assistant.core
           ssh-key: ${{ secrets.hacore_deploykey }}
           path: clones/beta/pw-core
-          fetch-depth: 0
       - name: Checkout beta component (branch-switch)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           repository: plugwise/plugwise-beta
           ssh-key: ${{ secrets.plugwise_deploykey }}
           path: clones/beta/beta
-          fetch-depth: 0
       - name: Checkout beta component (main-branch)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -93,14 +91,12 @@ jobs:
           repository: plugwise/home-assistant.core
           ssh-key: ${{ secrets.hacore_deploykey }}
           path: clones/usb-beta/pw-core
-          fetch-depth: 0
       - name: Checkout usb-beta component (branch-switch)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           repository: plugwise/plugwise_usb-beta
           ssh-key: ${{ secrets.plugwise_deploykey }}
           path: clones/usb-beta/usb-beta
-          fetch-depth: 0
 
       - name: Checkout usb-beta component (main-branch)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -119,4 +115,4 @@ jobs:
 
       - name: Publish results
         run: scripts/update.sh
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main'

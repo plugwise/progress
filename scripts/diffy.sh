@@ -36,7 +36,7 @@ echo "
                 <p>Branch differences (still in ${1})</p>
                 <ul>" >> "${pdir}/index.html"
 
-cd "${betadir}" && git branch -r | while read -r betabranch
+cd "${betadir}" && git branch -r | grep -v -- '->' | while read -r betabranch
 do
 	# Strip origin/
 	betabranchname=${betabranch//origin\//}
@@ -62,7 +62,7 @@ echo "
                 <p>Various PR branch differences against Core (dev/upstreaming)</p>
                 <ul>" >> "${pdir}/index.html"
 
-while read -r prbranch < "${branches}"
+while read -r prbranch
 do
         cd "${prdir}" || exit
         git checkout "${prbranch}"
@@ -82,7 +82,7 @@ busercontent.com/plugwise/progress/main/${justprbranch}.md'>raw</a>) - <a href='
 
         cd "${betadir}" || exit
         git checkout main
-done
+done < "${branches}"
 
 
 cd "${clonedir}" || exit
@@ -96,7 +96,7 @@ echo "
                 <p>Various PR branch differences against -${1} main (downstreaming/verify)</p>
                 <ul>" >> "${pdir}/index.html"
 
-while read -r prbranch < "${branches}"
+while read -r prbranch
 do
         cd "${prdir}" || exit
         git checkout "${prbranch}"
@@ -113,7 +113,7 @@ do
 
         cd "${betadir}" || exit
         git checkout main
-done
+done < "${branches}"
 
 
 cd "${clonedir}" || exit
