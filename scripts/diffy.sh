@@ -6,11 +6,19 @@ clonedir="$(pwd)/clones/${1}"
 coredir="${clonedir}/ha-core/homeassistant/components/plugwise/"
 prdir="${clonedir}/pw-core/homeassistant/components/plugwise/"
 betadir="${clonedir}/${1}/custom_components/plugwise/"
-bmdir="${clonedir}/${1}-main/custom_components/plugwise/"
+bmdir="$(pwd)/clones/${1}-main/custom_components/plugwise/"
 difffile="${clonedir}/plugwise.diff"
 pdir="$(pwd)/${1}"
 
 branches="${pdir}/branches.txt"
+
+generated="$(date -u '+%Y-%m-%d %H:%M UTC')"
+coresha="$(git -C "${coredir}" rev-parse --short HEAD)"
+betasha="$(git -C "${bmdir}" rev-parse --short HEAD)"
+runlink=""
+if [ -n "${GITHUB_RUN_ID}" ]; then
+        runlink=" - <a href='${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}'>run</a>"
+fi
 
 git config --global user.name 'diff2html'
 git config --global user.email 'plugwise@users.noreply.github.com'
@@ -26,6 +34,8 @@ echo "<html>
                 <title>Plugwise ${1} Core/${1} progress</title>
         </head>
         <body>
+
+                <p><small>Generated ${generated} (HA core dev @ ${coresha}, ${1} main @ ${betasha})${runlink}</small></p>
 
                 <p>Active ${1}-branch vs active HA-core differences</p>
                 <ul>
