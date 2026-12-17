@@ -85,38 +85,40 @@ jobs:
           SSH_AUTH_SOCK: /tmp/ssh_agent.sock
         run: scripts/diffy.sh beta
 
-      - name: Checkout HA core for usb-beta
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          repository: home-assistant/core
-          path: clones/usb-beta/ha-core
-      - name: Checkout Plugwise fork of HA core for usb-beta
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          repository: plugwise/home-assistant.core
-          ssh-key: ${{ secrets.hacore_deploykey }}
-          path: clones/usb-beta/pw-core
-      - name: Checkout usb-beta component (branch-switch)
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          repository: plugwise/plugwise_usb-beta
-          ssh-key: ${{ secrets.plugwise_deploykey }}
-          path: clones/usb-beta/usb-beta
+      # usb-beta disabled for now: plugwise_usb is not going into HA core,
+      # so there is nothing in core to diff against.
+      #- name: Checkout HA core for usb-beta
+      #  uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      #  with:
+      #    repository: home-assistant/core
+      #    path: clones/usb-beta/ha-core
+      #- name: Checkout Plugwise fork of HA core for usb-beta
+      #  uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      #  with:
+      #    repository: plugwise/home-assistant.core
+      #    ssh-key: ${{ secrets.hacore_deploykey }}
+      #    path: clones/usb-beta/pw-core
+      #- name: Checkout usb-beta component (branch-switch)
+      #  uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      #  with:
+      #    repository: plugwise/plugwise_usb-beta
+      #    ssh-key: ${{ secrets.plugwise_deploykey }}
+      #    path: clones/usb-beta/usb-beta
 
-      - name: Checkout usb-beta component (main-branch)
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          repository: plugwise/plugwise_usb-beta
-          ref: main
-          ssh-key: ${{ secrets.plugwise_deploykey }}
-          path: clones/usb-beta-main
+      #- name: Checkout usb-beta component (main-branch)
+      #  uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      #  with:
+      #    repository: plugwise/plugwise_usb-beta
+      #    ref: main
+      #    ssh-key: ${{ secrets.plugwise_deploykey }}
+      #    path: clones/usb-beta-main
 
-      - name: Setup clone (usb-beta)
-        run: scripts/setup.sh usb-beta
-      - name: Run diff (usb-beta)
-        env:
-          SSH_AUTH_SOCK: /tmp/ssh_agent.sock
-        run: scripts/diffy.sh usb-beta
+      #- name: Setup clone (usb-beta)
+      #  run: scripts/setup.sh usb-beta
+      #- name: Run diff (usb-beta)
+      #  env:
+      #    SSH_AUTH_SOCK: /tmp/ssh_agent.sock
+      #  run: scripts/diffy.sh usb-beta
 
       - name: Publish results
         run: scripts/update.sh
