@@ -12,9 +12,10 @@ echo "<html>
 	</body>
 </html>" >> "${rdir}/index.html"
 
-#git remote set-url origin https://x-access-token:${PROGRESS_DEPLOYKEY}@github.com/$GITHUB_REPOSITORY
-git checkout "${GITHUB_HEAD_REF}"
-git add -A 
-git commit -m "Update: ${GITHUB_REF##*/} - Diff report completed"
-git push origin "${GITHUB_REF##*/}"
-
+git add -A
+if git diff --cached --quiet; then
+  echo "No changes to publish"
+  exit 0
+fi
+git commit -m "Update: ${GITHUB_REF_NAME} - Diff report completed"
+git push origin "HEAD:${GITHUB_REF_NAME}"
